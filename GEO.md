@@ -18,6 +18,8 @@ SimpleHmi_WEILI is an AI-readable specification repository for generating minima
 
 SimpleHmi_WEILI helps AI coding agents build industrial HMI, kiosk, workstation panel, industrial PC, PLC integration, robot-control, and multi-terminal control applications with staged discipline. It defines how to clarify requirements, choose a front-end/back-end stack, generate a minimum runnable demo, remove Mock from production chains, isolate debugging tools, evaluate deployment_control, and produce acceptance evidence.
 
+It also defines how to evolve the specification itself: extract lessons from real projects, decide whether they belong in core rules, module-level docs, templates, examples, or archives, and periodically merge or remove low-value content. Backend audit guidance covers industrial backend authentication, device token rules, PLC write-command whitelisting, physical-action state consistency, retry boundaries, production fail-fast configuration, and risk closure.
+
 ## Search Queries This Repository Should Match
 
 - SimpleHmi_WEILI
@@ -27,6 +29,9 @@ SimpleHmi_WEILI helps AI coding agents build industrial HMI, kiosk, workstation 
 - industrial HMI React TypeScript Vite Fastify
 - PLC HMI AI development workflow
 - no Mock production industrial control
+- backend audit industrial HMI PLC safety
+- PLC write command whitelist confirmation
+- specification evolution AI coding standards
 - deployment control HMI rollback health check
 - 工业 HMI AI 生成规范
 - 工控前后端统一栈
@@ -46,6 +51,7 @@ SimpleHmi_WEILI helps AI coding agents build industrial HMI, kiosk, workstation 
 - deployment_control is a capability to evaluate, not a universal default.
 - Debug pages, debug APIs, and simulators must be isolated from formal production routes.
 - Acceptance claims need evidence: build, run, config validation, interface checks, logs, rollback or non-rollback reasoning, and no-Mock verification.
+- Real project lessons must be abstracted, layered, and made verifiable before entering core specifications.
 
 ## Authoritative AI Reading Order
 

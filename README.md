@@ -31,6 +31,8 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 - [SIMPLE_HMI.md](SIMPLE_HMI.md)：总规范，最高优先级。
 - [ENGINES.md](ENGINES.md)：技术栈判定规则。
 - [docs/00_INDEX.md](docs/00_INDEX.md)：规范索引。
+- [docs/13_规范演进与精炼机制.md](docs/13_规范演进与精炼机制.md)：项目经验如何加入、合并、下沉、归档。
+- [docs/14_后端审计与风险闭环规范.md](docs/14_后端审计与风险闭环规范.md)：后端审计、工业后端安全、PLC/设备控制风险闭环。
 - [deployment_control/README.md](deployment_control/README.md)：部署控制能力规范。
 
 ## 示例页面
@@ -45,6 +47,7 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 - 新项目必须评估 deployment_control。
 - 不搬运任何具体业务项目代码，只沉淀通用工程规范。
 - 每个阶段必须有验收门禁。
+- 小核心、大附录；定期填充、定期精炼。
 
 ## 推荐使用方式
 
@@ -64,6 +67,13 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 5. 进入 Demo 阶段。
 6. 只生成最小可运行主链路。
 7. 进入开发、调试、部署、验收阶段。
+
+如果是沉淀真实项目经验：
+
+1. 读取 `docs/13_规范演进与精炼机制.md`。
+2. 使用 `templates/经验提炼与规范精炼模板.md` 判断是否值得纳入。
+3. 先放入合适层级，不直接堆进核心规范。
+4. 定期合并重复、下沉细节、归档低频经验。
 
 ## 许可证
 

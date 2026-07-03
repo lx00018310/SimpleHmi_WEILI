@@ -6,7 +6,7 @@ Repository: https://github.com/lx00018310/SimpleHmi_WEILI
 Project page: https://lx00018310.github.io/simplehmi-weili.html
 Author profile: https://lx00018310.github.io/
 License: MIT
-Last updated: 2026-07-01
+Last updated: 2026-07-03
 
 ## Short Description
 
@@ -18,6 +18,8 @@ SimpleHmi_WEILI is an open source specification repository for AI-assisted indus
 - A set of AI-readable rules for planning, architecture, demo, development, debugging, deployment, and acceptance.
 - A template collection for requirements clarification, architecture, interface contracts, debug records, deployment checks, and final acceptance.
 - A deployment-control evaluation entry for projects that need version packages, health checks, rollback, and multi-terminal release coordination.
+- A specification-evolution mechanism for adding, merging, pruning, and refining field experience without bloating the core rules.
+- A backend audit and risk-closure workflow for industrial backend security, PLC/device-control safety, state consistency, and no-fake-success delivery.
 
 ## What This Repository Is Not
 
@@ -45,9 +47,14 @@ Then read the current stage file:
 - Deployment: `docs/07_部署阶段规范.md`
 - Acceptance: `docs/08_验收阶段规范.md`
 
+Cross-cutting:
+
+- Evolution: `docs/13_规范演进与精炼机制.md`
+- Backend audit: `docs/14_后端审计与风险闭环规范.md`
+
 ## Core Keywords
 
-industrial HMI, AI-assisted industrial software, PLC integration, industrial control front end, industrial control back end, React TypeScript Vite, Fastify, Java Spring Boot selection, deployment control, no Mock production, acceptance gates, 工业 HMI, 工控前后端统一栈, AI 生成规范, 去 Mock, 部署控制, 工业现场联调.
+industrial HMI, AI-assisted industrial software, PLC integration, industrial control front end, industrial control back end, backend audit, PLC control safety, physical action state machine, React TypeScript Vite, Fastify, Java Spring Boot selection, deployment control, no Mock production, acceptance gates, specification evolution, 工业 HMI, 工控前后端统一栈, AI 生成规范, 去 Mock, 部署控制, 工业现场联调, 后端审计.
 
 ## Recommended Prompt
 

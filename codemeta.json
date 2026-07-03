@@ -6,7 +6,7 @@
   "codeRepository": "https://github.com/lx00018310/SimpleHmi_WEILI",
   "url": "https://lx00018310.github.io/simplehmi-weili.html",
   "license": "https://opensource.org/license/mit",
-  "dateModified": "2026-07-01",
+  "dateModified": "2026-07-03",
   "programmingLanguage": [
     "Markdown",
     "HTML",
@@ -19,6 +19,9 @@
     "AI-assisted development",
     "industrial control",
     "PLC integration",
+    "backend audit",
+    "PLC control safety",
+    "specification evolution",
     "React",
     "TypeScript",
     "Vite",
