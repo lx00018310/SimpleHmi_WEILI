@@ -1,6 +1,6 @@
 # SimpleHmi_WEILI
 
-让小白用嘴让 AI 生成工业现场可验收的工控系统。
+## **SimpleHmi + 小白 + 嘴 + AI = 工业现场可验收的工控系统**
 
 SimpleHmi_WEILI 是一个 AI-first 工业 HMI / 工控前后端项目生成规范仓库。它面向不懂代码、不懂工控架构、但能描述现场需求的人。
 
