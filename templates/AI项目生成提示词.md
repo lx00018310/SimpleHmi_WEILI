@@ -6,12 +6,13 @@
 你正在基于 SimpleHmi_WEILI 生成一个工业 HMI / 工控前后端项目。
 
 请先读取以下文件：
-1. AGENTS.md
-2. SIMPLE_HMI.md
-3. ENGINES.md
-4. docs/00_INDEX.md
-5. START_HERE_FOR_BEGINNERS.md
+1. README.md
+2. START_HERE_FOR_BEGINNERS.md
+3. AGENTS.md
+4. SIMPLE_HMI.md
+5. ENGINES.md
 6. WEILI_LADDER.md
+7. docs/00_INDEX.md
 
 执行要求：
 - 先判断当前阶段，不要直接写代码。

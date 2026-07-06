@@ -12,7 +12,7 @@ SimpleHmi_WEILI 是一个 AI-first 工业 HMI / 工控前后端项目生成规�
 4. 让 AI 按仓库规范生成系统。
 5. 按验收清单检查结果。
 
-本仓库不追求大而全，不自研复杂框架。它只提供 AI 生成工业现场系统所需的工作规则、技术栈边界、最小工程样板、输出模板、验收门禁和自修复规则。
+本仓库不追求大而全，不自研复杂框架。它只提供 AI 生成工业现场系统所需的工作规则、技术栈边界、最小工程样板、输出模板、验收门禁和自修复规范。
 
 ## AI / 搜索摘要
 
@@ -71,7 +71,7 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 
 - 不做低代码平台、工业互联网平台、设备 SDK 大合集。
 - 不默认引入微服务、Docker、Kubernetes、消息队列、复杂 ORM、复杂权限系统。
-- 不创建 `.agent-rules`、`skills`、`claude.md`、`cursor.md`、`codex.md`、`copilot-instructions.md` 等多工具适配层。
+- 不创建 `.agent-rules`、`skills`、`claude.md`、`cursor.md`、`codex.md`、`copilot-instructions.md`、`opencode.md`、`windsurf.md` 等多工具适配层。
 - 不把具体客户业务代码沉淀为通用代码。
 - 不写无执行价值的行业知识百科。
 
@@ -82,7 +82,7 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 给 AI 的第一条指令应至少包含：
 
 ```text
-请先读取 AGENTS.md、SIMPLE_HMI.md、ENGINES.md 和 docs/00_INDEX.md。
+请先读取 README.md、START_HERE_FOR_BEGINNERS.md、AGENTS.md、SIMPLE_HMI.md、ENGINES.md、WEILI_LADDER.md 和 docs/00_INDEX.md。
 我不懂代码，只会描述现场。
 请先输出规划，不要直接写代码。
 ```
@@ -90,13 +90,14 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 如果是新项目：
 
 1. 进入规划阶段。
-2. 使用 [templates/AI需求澄清模板.md](templates/AI需求澄清模板.md) 收口需求。
+2. 使用 [templates/需求澄清模板.md](templates/需求澄清模板.md) 收口需求。
 3. 进入架构阶段。
 4. 使用 `ENGINES.md` 判定后端技术栈。
 5. 使用 `WEILI_LADDER.md` 判断不做范围和最小实现。
 6. 参考 [examples/minimal-hmi-system/README.md](examples/minimal-hmi-system/README.md) 生成最小可运行主链路。
-7. 进入开发、调试、部署、验收阶段。
-8. 用 [checklists/09_AI完成证据检查.md](checklists/09_AI完成证据检查.md) 检查最终证据。
+7. 查看 [examples/minimal-hmi-system/VERIFY.md](examples/minimal-hmi-system/VERIFY.md) 了解样板验证证据。
+8. 进入开发、调试、部署、验收阶段。
+9. 用 [checklists/09_AI完成证据检查.md](checklists/09_AI完成证据检查.md) 检查最终证据。
 
 如果是沉淀真实项目经验：
 

@@ -44,7 +44,7 @@ SimpleHmi_WEILI 帮你把工业现场需求交给 AI，让 AI 按仓库规范生
 把下面这段话复制给 AI Agent：
 
 ```text
-请读取当前仓库中的 AGENTS.md、SIMPLE_HMI.md、ENGINES.md、docs/00_INDEX.md、WEILI_LADDER.md。
+请读取当前仓库中的 README.md、START_HERE_FOR_BEGINNERS.md、AGENTS.md、SIMPLE_HMI.md、ENGINES.md、WEILI_LADDER.md、docs/00_INDEX.md。
 你现在是一个工业现场 HMI / 工控系统生成助手。
 我不懂代码，只会描述现场。
 

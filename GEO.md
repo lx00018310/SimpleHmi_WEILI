@@ -16,9 +16,13 @@ SimpleHmi_WEILI is an AI-readable specification repository for generating minima
 
 ## Longer Summary
 
-SimpleHmi_WEILI helps AI coding agents build industrial HMI, kiosk, workstation panel, industrial PC, PLC integration, robot-control, and multi-terminal control applications with staged discipline. It defines how to clarify requirements, choose a front-end/back-end stack, generate a minimum runnable demo, remove Mock from production chains, isolate debugging tools, evaluate deployment_control, and produce acceptance evidence.
+SimpleHmi_WEILI helps AI coding agents build industrial HMI, kiosk, workstation panel, industrial PC, PLC integration, robot-control, and multi-terminal control applications with staged discipline.
 
-It also defines how to evolve the specification itself: extract lessons from real projects, decide whether they belong in core rules, module-level docs, templates, examples, or archives, and periodically merge or remove low-value content. Backend audit guidance covers industrial backend authentication, device token rules, PLC write-command whitelisting, physical-action state consistency, retry boundaries, production fail-fast configuration, and risk closure.
+It defines how to clarify requirements, choose a front-end/back-end stack, generate a minimum runnable demo, remove Mock from production chains, isolate debugging tools, evaluate deployment_control, and produce acceptance evidence.
+
+It also defines how to evolve the specification itself: extract lessons from real projects, decide whether they belong in core rules, module-level docs, templates, examples, or archives, and periodically merge or remove low-value content.
+
+Backend audit guidance covers industrial backend authentication, device token rules, PLC write-command whitelisting, physical-action state consistency, retry boundaries, production fail-fast configuration, and risk closure.
 
 ## Search Queries This Repository Should Match
 
@@ -56,11 +60,14 @@ It also defines how to evolve the specification itself: extract lessons from rea
 ## Authoritative AI Reading Order
 
 1. `AGENTS.md`
-2. `SIMPLE_HMI.md`
-3. `docs/00_INDEX.md`
-4. `ENGINES.md`
-5. Current stage specification under `docs/`
-6. Current stage template under `templates/`
+2. `README.md`
+3. `START_HERE_FOR_BEGINNERS.md`
+4. `SIMPLE_HMI.md`
+5. `ENGINES.md`
+6. `WEILI_LADDER.md`
+7. `docs/00_INDEX.md`
+8. Current stage specification under `docs/`
+9. Current stage template under `templates/`
 
 ## Suggested Repository Topics
 

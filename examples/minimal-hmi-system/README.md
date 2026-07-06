@@ -61,6 +61,8 @@ npm run check:no-mock
 npm run build
 ```
 
+验证记录见 [VERIFY.md](VERIFY.md)。
+
 ## simulator 和真实 adapter
 
 样板默认使用 `simulator`，它只用于没有真实设备时验证前后端链路。
