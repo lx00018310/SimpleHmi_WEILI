@@ -1,0 +1,109 @@
+import { useEffect, useState } from "react";
+import type { ActionResponse, WorkstationAction, WorkstationStatus } from "@simplehmi/contracts";
+
+const apiBase = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3100";
+
+export function App() {
+  const [status, setStatus] = useState<WorkstationStatus | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busyAction, setBusyAction] = useState<WorkstationAction | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function loadStatus() {
+    try {
+      setError(null);
+      const next = await requestJson<WorkstationStatus>("/api/workstation/status");
+      setStatus(next);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "状态读取失败");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function submitAction(action: WorkstationAction) {
+    try {
+      setBusyAction(action);
+      setError(null);
+      const result = await requestJson<ActionResponse>("/api/workstation/action", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action })
+      });
+      setStatus(result.status);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "动作提交失败");
+    } finally {
+      setBusyAction(null);
+    }
+  }
+
+  useEffect(() => {
+    void loadStatus();
+    const timer = window.setInterval(() => void loadStatus(), 3000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const state = status?.state ?? "idle";
+  const disabled = loading || busyAction !== null;
+
+  return (
+    <main className="page">
+      <section className="topbar">
+        <div>
+          <p className="eyebrow">示例工位</p>
+          <h1>最小工业 HMI</h1>
+        </div>
+        <button className="refresh" onClick={() => void loadStatus()} disabled={disabled}>
+          刷新
+        </button>
+      </section>
+
+      {status?.mode === "simulator" && <div className="banner">当前连接的是 simulator，不是真实设备。</div>}
+
+      <section className={`status status-${state}`}>
+        <span>设备状态</span>
+        <strong>{loading ? "读取中" : state}</strong>
+        <p>{status?.message ?? "等待后端状态"}</p>
+        <small>{status?.updatedAt ?? ""}</small>
+      </section>
+
+      {error && <section className="error">{error}</section>}
+
+      <section className="actions" aria-label="工位动作">
+        <button onClick={() => void submitAction("start")} disabled={disabled || state === "running"}>
+          开始
+        </button>
+        <button onClick={() => void submitAction("stop")} disabled={disabled || state === "idle"}>
+          停止
+        </button>
+        <button onClick={() => void submitAction("reset")} disabled={disabled}>
+          复位
+        </button>
+      </section>
+
+      <section className="meta">
+        <div>
+          <span>后端</span>
+          <strong>{apiBase}</strong>
+        </div>
+        <div>
+          <span>动作中</span>
+          <strong>{busyAction ?? "无"}</strong>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${apiBase}${path}`, init);
+  const data = await response.json();
+  if (!response.ok) {
+    const message = data?.error?.message ?? `HTTP ${response.status}`;
+    const detail = data?.error?.detail ? `：${data.error.detail}` : "";
+    throw new Error(`${message}${detail}`);
+  }
+  return data as T;
+}
+

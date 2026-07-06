@@ -1,0 +1,23 @@
+{
+  "name": "minimal-hmi-system",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @simplehmi/contracts && npm run build -w @simplehmi/api && npm run build -w @simplehmi/web-hmi",
+    "check:config": "tsx scripts/verify-config.ts config/app.example.json",
+    "check:no-mock": "tsx scripts/verify-no-mock.ts",
+    "dev:api": "npm run dev -w @simplehmi/api",
+    "dev:web": "npm run dev -w @simplehmi/web-hmi",
+    "health": "tsx scripts/health-check.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
+

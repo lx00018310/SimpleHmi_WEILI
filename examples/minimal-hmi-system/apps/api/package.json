@@ -1,0 +1,20 @@
+{
+  "name": "@simplehmi/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/server.ts ../../config/app.example.json",
+    "start": "node dist/server.js ../../config/app.example.json"
+  },
+  "dependencies": {
+    "@simplehmi/contracts": "file:../../packages/contracts",
+    "fastify": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}

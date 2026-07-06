@@ -31,7 +31,7 @@ deployment_control/
 ├── agent/
 ├── scripts/
 ├── native/
-├── docker/
+├── docker/        # 仅在现场明确需要容器部署时评估
 └── release/
 ```
 

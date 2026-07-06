@@ -1,8 +1,18 @@
 # SimpleHmi_WEILI
 
-SimpleHmi_WEILI 是一个面向 AI 的工业 HMI / 工控前后端统一栈规范仓库。
+让小白用嘴让 AI 生成工业现场可验收的工控系统。
 
-本项目的核心不是堆代码，而是把标准、流程、索引、模板和避坑经验写清楚，让 AI 能按统一规则快速生成极简、可运行、可验收的工业工控系统。
+SimpleHmi_WEILI 是一个 AI-first 工业 HMI / 工控前后端项目生成规范仓库。它面向不懂代码、不懂工控架构、但能描述现场需求的人。
+
+用户只需要：
+
+1. 克隆本仓库。
+2. 把项目主目录添加到 AI Agent。
+3. 描述工业现场。
+4. 让 AI 按仓库规范生成系统。
+5. 按验收清单检查结果。
+
+本仓库不追求大而全，不自研复杂框架。它只提供 AI 生成工业现场系统所需的工作规则、技术栈边界、最小工程样板、输出模板、验收门禁和自修复规则。
 
 ## AI / 搜索摘要
 
@@ -27,46 +37,66 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 
 ## 核心入口
 
+- [START_HERE_FOR_BEGINNERS.md](START_HERE_FOR_BEGINNERS.md)：普通用户从这里开始。
 - [AGENTS.md](AGENTS.md)：AI 必读入口，说明各阶段该读哪些规范。
 - [SIMPLE_HMI.md](SIMPLE_HMI.md)：总规范，最高优先级。
 - [ENGINES.md](ENGINES.md)：技术栈判定规则。
+- [WEILI_LADDER.md](WEILI_LADDER.md)：最小实现梯子，约束功能、依赖、框架和抽象。
 - [docs/00_INDEX.md](docs/00_INDEX.md)：规范索引。
 - [docs/13_规范演进与精炼机制.md](docs/13_规范演进与精炼机制.md)：项目经验如何加入、合并、下沉、归档。
 - [docs/14_后端审计与风险闭环规范.md](docs/14_后端审计与风险闭环规范.md)：后端审计、工业后端安全、PLC/设备控制风险闭环。
+- [docs/15_现有框架优先规范.md](docs/15_现有框架优先规范.md)：前端、后端、部署和设备接入的现有能力优先规则。
+- [docs/16_AI自修复规范.md](docs/16_AI自修复规范.md)：构建、启动、接口、页面、配置、设备连接失败时的修复流程。
+- [templates/](templates/)：AI 输出模板。
+- [checklists/](checklists/)：验收门禁清单。
 - [deployment_control/README.md](deployment_control/README.md)：部署控制能力规范。
 
-## 示例页面
+## 示例
 
 - [工业工位 HMI 示例](examples/industrial-workstation-demo/index.html)：静态视觉示例，用于直观看到按本规范生成的界面风格。
+- [最小可运行 HMI 系统](examples/minimal-hmi-system/README.md)：可安装、可构建、可 health 检查的最小工程样板。
 
 ## 项目原则
 
-- 规范优先，代码从属。
-- 默认禁止 Mock。
+- 真实现场优先，主链路优先。
+- 先规划，再生成代码。
+- 默认禁止 Mock，正式链路不能用假成功冒充真实设备。
 - 默认先做技术栈判定。
 - 新项目必须评估 deployment_control。
 - 不搬运任何具体业务项目代码，只沉淀通用工程规范。
 - 每个阶段必须有验收门禁。
 - 小核心、大附录；定期填充、定期精炼。
 
+## 本仓库不做什么
+
+- 不做低代码平台、工业互联网平台、设备 SDK 大合集。
+- 不默认引入微服务、Docker、Kubernetes、消息队列、复杂 ORM、复杂权限系统。
+- 不创建 `.agent-rules`、`skills`、`claude.md`、`cursor.md`、`codex.md`、`copilot-instructions.md` 等多工具适配层。
+- 不把具体客户业务代码沉淀为通用代码。
+- 不写无执行价值的行业知识百科。
+
 ## 推荐使用方式
 
-给 AI 的第一条指令应包含：
+普通用户先读 [START_HERE_FOR_BEGINNERS.md](START_HERE_FOR_BEGINNERS.md)，再复制其中的启动提示词给 AI。
+
+给 AI 的第一条指令应至少包含：
 
 ```text
-请先读取 AGENTS.md、SIMPLE_HMI.md、docs/00_INDEX.md 和 ENGINES.md，
-判断当前处于哪个阶段，再按对应规范和模板输出结果。
+请先读取 AGENTS.md、SIMPLE_HMI.md、ENGINES.md 和 docs/00_INDEX.md。
+我不懂代码，只会描述现场。
+请先输出规划，不要直接写代码。
 ```
 
 如果是新项目：
 
 1. 进入规划阶段。
-2. 使用 `templates/需求澄清模板.md` 收口需求。
+2. 使用 [templates/AI需求澄清模板.md](templates/AI需求澄清模板.md) 收口需求。
 3. 进入架构阶段。
 4. 使用 `ENGINES.md` 判定后端技术栈。
-5. 进入 Demo 阶段。
-6. 只生成最小可运行主链路。
+5. 使用 `WEILI_LADDER.md` 判断不做范围和最小实现。
+6. 参考 [examples/minimal-hmi-system/README.md](examples/minimal-hmi-system/README.md) 生成最小可运行主链路。
 7. 进入开发、调试、部署、验收阶段。
+8. 用 [checklists/09_AI完成证据检查.md](checklists/09_AI完成证据检查.md) 检查最终证据。
 
 如果是沉淀真实项目经验：
 
@@ -74,6 +104,10 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 2. 使用 `templates/经验提炼与规范精炼模板.md` 判断是否值得纳入。
 3. 先放入合适层级，不直接堆进核心规范。
 4. 定期合并重复、下沉细节、归档低频经验。
+
+## 完成标准
+
+AI 不能只说“已完成”。每次交付必须给出构建、启动、接口、配置、去 Mock、部署和验收证据；无法验证的内容必须写成“未验证”。
 
 ## 许可证
 

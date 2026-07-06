@@ -1,0 +1,25 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 3100
+  },
+  "frontend": {
+    "origin": "http://localhost:5173"
+  },
+  "device": {
+    "name": "示例工位",
+    "mode": "simulator",
+    "timeoutMs": 3000,
+    "simulator": {
+      "initialStatus": "idle"
+    },
+    "realAdapter": {
+      "host": "192.168.1.10",
+      "port": 502
+    }
+  },
+  "log": {
+    "directory": "logs"
+  }
+}
+

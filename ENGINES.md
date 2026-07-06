@@ -7,10 +7,10 @@
 默认技术栈：
 
 - 前端：React + TypeScript + Vite
-- 后端：TypeScript + Fastify
+- 后端：Node.js + TypeScript + Fastify
 - 接口：REST + WebSocket 或 Server-Sent Events
 - 配置：外置配置 + 启动强校验
-- 部署：评估 deployment_control
+- 部署：评估 deployment_control；常见落地优先使用 Windows 服务 / WinSW / Nginx / bat / ps1 / 本地配置文件
 
 默认组合适用于中小型工业 HMI、Kiosk、工位看板、公共工控机服务、快速 MVP。
 
@@ -64,3 +64,24 @@ AI 在架构阶段必须输出：
 - 存量项目强耦合。
 - 多硬件、多系统、多平台混杂。
 - 现场问题需要极短排查链。
+
+## 6. 默认不引入的复杂方案
+
+除非用户明确提出，且现场约束证明确实需要，AI 不得默认引入：
+
+- 微服务。
+- Docker。
+- Kubernetes。
+- 消息队列。
+- 复杂 ORM。
+- 复杂权限系统。
+- 复杂前端状态管理。
+- 大型 UI 框架。
+- 云原生多节点部署。
+
+AI 如果判断必须引入上述方案，必须输出：
+
+- 现场约束。
+- 不引入时的具体风险。
+- 引入后的部署和维护成本。
+- 是否仍能满足最小可运行和现场验收。
