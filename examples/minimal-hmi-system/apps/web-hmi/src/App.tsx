@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 import type { ActionResponse, WorkstationAction, WorkstationStatus } from "@simplehmi/contracts";
+// 模拟传输层刻意放在 src 之外的 demo/ 目录：仓库的假数据自检脚本只扫
+// apps/*/src 与 packages/*/src，假数据不许住在正式源码路径里。
+// 这个 import 由下面的 DEMO_MODE 常量守卫，正式构建里整支会被 tree-shake 掉。
+import { DEMO_MODE, demoRequest } from "../demo/demoTransport";
 
 const apiBase = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3100";
 
@@ -108,6 +112,10 @@ export function App() {
 }
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+  // 在线 Demo 构建（VITE_DEMO_MODE=1）走浏览器内模拟；正式构建里这一支被 tree-shake 掉。
+  // 模拟层返回的 mode 恒为 simulator，所以页面顶部的 Demo 标识必然可见。
+  if (DEMO_MODE) return demoRequest<T>(path, init);
+
   const response = await fetch(`${apiBase}${path}`, init);
   const data = await response.json();
   if (!response.ok) {

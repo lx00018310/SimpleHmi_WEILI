@@ -1,0 +1,84 @@
+name: Deploy online demo to GitHub Pages
+
+# 目的：让陌生人不装任何东西就能点开看一眼最小 HMI 长什么样。
+# 这是「五分钟入口」里的第一步 —— 规范没人读，能点的东西有人点。
+#
+# 部署出来的是 VITE_DEMO_MODE=1 的构建：设备数据由浏览器内模拟层提供，
+# 页面顶部因此会常驻一条 Demo 标识。这不是妥协，是示范：
+# Demo 可以造假，产线不可以，区别在于有没有标出来。
+#
+# 首次启用需要在仓库 Settings → Pages → Source 选 "GitHub Actions"。
+# 这一步只能仓库拥有者点，工作流本身不能替你打开。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "examples/minimal-hmi-system/**"
+      - ".github/workflows/demo-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: examples/minimal-hmi-system
+
+jobs:
+  build:
+    name: Build demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install
+        run: npm install
+
+      # 门禁在部署之前：正式源码里有假数据就不许发布。
+      # Demo 本身可以是模拟的，但正式源码路径必须干净。
+      - name: Gate - no fake data in production source
+        run: npm run check:no-mock
+
+      - name: Gate - config validation
+        run: npm run check:config
+
+      - name: Build demo bundle
+        env:
+          VITE_DEMO_MODE: "1"
+        run: npm run build
+
+      # 验证 Demo 标识确实进了产物。标识不在就不许发 ——
+      # 一个没标出来的模拟数据页面正是本仓库禁止的东西。
+      - name: Gate - demo marker present in bundle
+        run: |
+          if ! grep -rq "这是 Demo" apps/web-hmi/dist/assets/*.js; then
+            echo "产物里找不到 Demo 标识文案，拒绝部署"
+            exit 1
+          fi
+          echo "Demo 标识已确认在产物中"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: examples/minimal-hmi-system/apps/web-hmi/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

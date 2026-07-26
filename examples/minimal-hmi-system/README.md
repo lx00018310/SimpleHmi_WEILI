@@ -16,12 +16,42 @@
 
 ```text
 apps/web-hmi          前端 HMI
+apps/web-hmi/demo     仅供在线 Demo 的浏览器内模拟层（刻意放在 src 之外）
 apps/api              后端 API
 packages/contracts    前后端共享类型
 config                外置配置示例
 scripts               配置、health、去 Mock 检查脚本
 docs                  需求、架构、接口、验收示例
 ```
+
+## 在线 Demo 与它为什么可以造假
+
+GitHub Pages 只能托管静态文件，跑不了 Fastify 后端。想让人不装任何东西就点开看看，
+设备模拟就得放进浏览器。所以有了 `apps/web-hmi/demo/demoTransport.ts`。
+
+这是本仓库唯一一处允许存在的假数据，它成立的条件是三条同时满足：
+
+1. 只在 `VITE_DEMO_MODE=1` 的构建里生效，正式构建里整支被 tree-shake 掉；
+2. 返回的 `mode` 恒为 `simulator`，所以页面顶部那条 Demo 标识必然显示；
+3. **它标出来了。**
+
+这正好是规范里那一条：**Demo 可以造假，产线不可以 —— 区别在于有没有标出来。**
+
+```powershell
+# 本地看一眼 Demo 构建
+$env:VITE_DEMO_MODE="1"; npm run build -w @simplehmi/web-hmi
+```
+
+两条可复现的证据：
+
+```powershell
+npm run check:no-mock          # 正式源码路径里没有假数据（demo/ 在 src 之外，不参与）
+npm run build                  # 正式产物中查不到 DEMO-WS-01 / demo simulator
+```
+
+部署由 `.github/workflows/demo-pages.yml` 负责，部署前有三道门禁：
+去假数据检查、配置校验、**产物里必须含 Demo 标识文案**。
+标识不在就不许发 —— 一个没标出来的模拟数据页面，正是本仓库禁止的那种东西。
 
 ## 安装依赖
 
