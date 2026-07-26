@@ -59,7 +59,18 @@ export function App() {
         </button>
       </section>
 
-      {status?.mode === "simulator" && <div className="banner">当前连接的是 simulator，不是真实设备。</div>}
+      {/*
+        Demo 标识。只在 mode === "simulator" 时出现 —— 这条判断本身就是规范：
+        Demo 可以造假，产线不可以，区别在于有没有标出来。
+        接上真实适配器后这块自动消失，不许改成无条件常显，那会变成另一种假话。
+      */}
+      {status?.mode === "simulator" && (
+        <div className="banner" role="status">
+          <strong>⚠ 这是 Demo。设备数据是模拟的。</strong>
+          <span>按照本仓库的规范，<b>产线系统里不允许出现这种模拟数据</b>。</span>
+          <span>Demo 可以造假，产线不可以 —— 区别在于有没有标出来。</span>
+        </div>
+      )}
 
       <section className={`status status-${state}`}>
         <span>设备状态</span>

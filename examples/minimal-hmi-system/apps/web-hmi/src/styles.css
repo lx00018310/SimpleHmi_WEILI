@@ -56,9 +56,27 @@ h1 {
   padding: 14px 16px;
 }
 
+/* Demo 标识：必须持续可见且醒目。这不是装饰，是规范的一部分 ——
+   一个模拟数据的页面如果不标出来，它就是本仓库禁止的那种东西。 */
 .banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   background: #fff3cd;
-  border: 1px solid #d4a72c;
+  border: 2px solid #d4a72c;
+  border-left-width: 6px;
+  line-height: 1.6;
+}
+.banner strong {
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+.banner span {
+  font-size: 14px;
+  color: #5c4a10;
 }
 
 .error {
