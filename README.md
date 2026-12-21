@@ -95,6 +95,8 @@ SimpleHmi_WEILI 是一个 AI-readable specification repository，用于约束 AI
 - [WEILI_LADDER.md](WEILI_LADDER.md)：最小实现梯子，约束功能、依赖、框架和抽象。
 - [docs/00_INDEX.md](docs/00_INDEX.md)：规范索引。
 - [docs/13_规范演进与精炼机制.md](docs/13_规范演进与精炼机制.md)：项目经验如何加入、合并、下沉、归档。
+- [Git 版本控制与现场追溯](docs/261221_[规范]_Git版本控制与现场追溯_ai生成.md)，从第一次提交到逐台核实运行版本。
+- [RustDesk 隧道与工控机远程维护](docs/261221_[规范]_RustDesk隧道与工控机远程维护_ai生成.md)，从选择访问方式到断线接管、关闭临时权限。
 - [docs/14_后端审计与风险闭环规范.md](docs/14_后端审计与风险闭环规范.md)：后端审计、工业后端安全、PLC/设备控制风险闭环。
 - [docs/15_现有框架优先规范.md](docs/15_现有框架优先规范.md)：前端、后端、部署和设备接入的现有能力优先规则。
 - [docs/16_AI自修复规范.md](docs/16_AI自修复规范.md)：构建、启动、接口、页面、配置、设备连接失败时的修复流程。
