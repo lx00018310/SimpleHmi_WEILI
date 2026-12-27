@@ -11,15 +11,16 @@ export function App() {
   const [status, setStatus] = useState<WorkstationStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyAction, setBusyAction] = useState<WorkstationAction | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [statusError, setStatusError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   async function loadStatus() {
     try {
-      setError(null);
       const next = await requestJson<WorkstationStatus>("/api/workstation/status");
       setStatus(next);
+      setStatusError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "状态读取失败");
+      setStatusError(err instanceof Error ? err.message : "状态读取失败");
     } finally {
       setLoading(false);
     }
@@ -28,15 +29,16 @@ export function App() {
   async function submitAction(action: WorkstationAction) {
     try {
       setBusyAction(action);
-      setError(null);
       const result = await requestJson<ActionResponse>("/api/workstation/action", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ action })
       });
+      if (!result.accepted) throw new Error("动作未受理");
       setStatus(result.status);
+      setActionError(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "动作提交失败");
+      setActionError(err instanceof Error ? err.message : "动作提交失败");
     } finally {
       setBusyAction(null);
     }
@@ -48,8 +50,10 @@ export function App() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const state = status?.state ?? "idle";
-  const disabled = loading || busyAction !== null;
+  // 读取失败时只保留上次的模拟来源标识，不沿用旧状态控制按钮。
+  const current = statusError === null ? status : null;
+  const state = current?.state;
+  const disabled = !state || busyAction !== null;
 
   return (
     <main className="page">
@@ -58,7 +62,7 @@ export function App() {
           <p className="eyebrow">示例工位</p>
           <h1>最小工业 HMI</h1>
         </div>
-        <button className="refresh" onClick={() => void loadStatus()} disabled={disabled}>
+        <button className="refresh" onClick={() => void loadStatus()} disabled={loading || busyAction !== null}>
           刷新
         </button>
       </section>
@@ -76,14 +80,15 @@ export function App() {
         </div>
       )}
 
-      <section className={`status status-${state}`}>
+      <section className={`status status-${state ?? "unknown"}`}>
         <span>设备状态</span>
-        <strong>{loading ? "读取中" : state}</strong>
-        <p>{status?.message ?? "等待后端状态"}</p>
-        <small>{status?.updatedAt ?? ""}</small>
+        <strong>{loading ? "读取中" : state ?? "未知"}</strong>
+        <p>{current?.message ?? "等待后端状态"}</p>
+        <small>{current?.updatedAt ?? ""}</small>
       </section>
 
-      {error && <section className="error">{error}</section>}
+      {statusError && <section className="error" role="alert">状态读取失败：{statusError}</section>}
+      {actionError && <section className="error" role="alert">动作提交失败：{actionError}</section>}
 
       <section className="actions" aria-label="工位动作">
         <button onClick={() => void submitAction("start")} disabled={disabled || state === "running"}>
